@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarSplitter Audio Studio - Windows Audio Splitter</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Header Navbar -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-headphones-simple"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>EarSplitter <span>Studio</span></h1>
+                    <p class="tagline">Windows Application Audio Splitter & Channel Router</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <div class="status-badge" id="wsStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+                <button class="btn btn-icon" id="btnRefresh" title="Refresh Applications">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <main class="main-content">
+            <!-- Left Panel: Interactive Headphones Visualizer & Presets -->
+            <section class="visualizer-panel glass-card">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-headset"></i> Visual Earphone Monitor</h2>
+                    <span class="sub-text">Live Audio Channel Distribution</span>
+                </div>
+
+                <!-- Headphone Graphic Visualizer -->
+                <div class="headphone-stage">
+                    <!-- Left Ear Unit -->
+                    <div class="ear-unit left-unit" id="leftEarUnit">
+                        <div class="ear-cup">
+                            <span class="ear-label">LEFT</span>
+                            <i class="fa-solid fa-ear-listen"></i>
+                            <div class="vu-bar-vertical">
+                                <div class="vu-fill" id="leftMasterVu"></div>
+                            </div>
+                        </div>
+                        <div class="assigned-apps-list" id="leftAppsList">
+                            <div class="empty-pill">None assigned</div>
+                        </div>
+                    </div>
+
+                    <!-- Headband Arc -->
+                    <div class="headband-arc">
+                        <div class="headband-line"></div>
+                        <div class="sound-wave-graphic">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <!-- Right Ear Unit -->
+                    <div class="ear-unit right-unit" id="rightEarUnit">
+                        <div class="ear-cup">
+                            <span class="ear-label">RIGHT</span>
+                            <i class="fa-solid fa-ear-listen"></i>
+                            <div class="vu-bar-vertical">
+                                <div class="vu-fill" id="rightMasterVu"></div>
+                            </div>
+                        </div>
+                        <div class="assigned-apps-list" id="rightAppsList">
+                            <div class="empty-pill">None assigned</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presets Section -->
+                <div class="presets-section">
+                    <h3><i class="fa-solid fa-bolt-lightning"></i> Quick Presets</h3>
+                    <div class="preset-buttons-grid">
+                        <button class="preset-btn" data-preset="DUAL_MEET">
+                            <div class="preset-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                            <div class="preset-info">
+                                <strong>Dual Meeting</strong>
+                                <span>Meet (Kiri) • Zoom (Kanan)</span>
+                            </div>
+                        </button>
+
+                        <button class="preset-btn" data-preset="STUDY_MUSIC">
+                            <div class="preset-icon"><i class="fa-solid fa-music"></i></div>
+                            <div class="preset-info">
+                                <strong>Music & Call</strong>
+                                <span>Spotify (Kiri) • Call (Kanan)</span>
+                            </div>
+                        </button>
+
+                        <button class="preset-btn" data-preset="GAMING_CALL">
+                            <div class="preset-icon"><i class="fa-solid fa-gamepad"></i></div>
+                            <div class="preset-info">
+                                <strong>Gaming & Discord</strong>
+                                <span>Game (Center) • Discord (Kanan)</span>
+                            </div>
+                        </button>
+
+                        <button class="preset-btn preset-reset" data-preset="RESET_CENTER">
+                            <div class="preset-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                            <div class="preset-info">
+                                <strong>Reset All</strong>
+                                <span>Set All Apps to Both Ears</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Application Audio Cards Grid -->
+            <section class="applications-panel">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Active Applications (<span id="appCount">0</span>)</h2>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Cari aplikasi...">
+                    </div>
+                </div>
+
+                <!-- Applications Grid Container -->
+                <div class="apps-grid" id="appsGrid">
+                    <!-- Skeleton Loader State -->
+                    <div class="skeleton-card glass-card">
+                        <div class="skeleton-header"></div>
+                        <div class="skeleton-body"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Bar -->
+        <footer class="app-footer">
+            <p>EarSplitter Studio &bull; Windows Audio Channel Router &bull; Designed for Dual-Meeting & Multi-tasking</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pywebview
+pycaw
+comtypes
+numpy
+psutil
+PyAudioWPatch
+pydantic
